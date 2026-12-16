@@ -1,6 +1,7 @@
 "use client"
 
 import { PauseIcon, PlayIcon } from "lucide-react"
+import Image from "next/image"
 import { useEffect, useRef, useState } from "react"
 import styles from "./world-niche-feature.module.css"
 
@@ -22,6 +23,11 @@ export default function WorldNichePreview() {
   const [failed, setFailed] = useState(false)
   const [openStill, setOpenStill] = useState(false)
   const playing = !failed && (choice === "play" || (choice === "auto" && allowAutoplay === true))
+  const showStills = failed || (choice === "auto" && allowAutoplay === false)
+  const poster = openStill ? unfolded : cover
+  const stillDescription = openStill
+    ? "An unfolded iPhone Duo shows World Niche’s Journal with photos and notes from Japan and Morocco."
+    : "A folded iPhone Duo shows World Niche’s Passport with six countries highlighted on a map."
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -44,9 +50,15 @@ export default function WorldNichePreview() {
   }, [])
 
   useEffect(() => {
+    if (showStills) {
+      // Start optional playback from the same end of the fold as the chosen still.
+      position.current = openStill ? 1 : 0
+      requestedFrame.current = 0
+      return
+    }
     const stage = stageRef.current
     const video = videoRef.current
-    if (!stage || !video || failed) return
+    if (!stage || !video) return
 
     let inView = false
     let frame = 0
@@ -93,7 +105,6 @@ export default function WorldNichePreview() {
       next = Math.max(0, Math.min(1, next))
       if (next !== position.current) {
         position.current = next
-        stage.style.setProperty("--open", String(openness()))
         showPose()
         if (atEnd()) holdUntil = now + endHoldMs
       }
@@ -119,17 +130,19 @@ export default function WorldNichePreview() {
       sync()
     }, { threshold: 0.12 })
     observer.observe(stage)
+    video.addEventListener("loadedmetadata", onLoaded)
     video.addEventListener("loadeddata", onLoaded)
     video.addEventListener("seeked", onLoaded)
     document.addEventListener("visibilitychange", sync)
     return () => {
       observer.disconnect()
+      video.removeEventListener("loadedmetadata", onLoaded)
       video.removeEventListener("loadeddata", onLoaded)
       video.removeEventListener("seeked", onLoaded)
       document.removeEventListener("visibilitychange", sync)
       cancelAnimationFrame(frame)
     }
-  }, [playing, failed])
+  }, [playing, showStills, openStill])
 
   return (
     <figure className={styles.preview}>
@@ -138,19 +151,19 @@ export default function WorldNichePreview() {
         ref={stageRef}
         className={styles.stage}
         role="img"
-        aria-label={failed
-          ? `A hand holds ${openStill ? "an unfolded" : "a folded"} iPhone Duo showing World Niche’s Discover globe centered on Morocco.`
-          : "A hand holds an iPhone Duo. It unfolds to show World Niche’s Discover globe centered on Morocco."}
+        aria-label={showStills
+          ? stillDescription
+          : "A hand unfolds an iPhone Duo from World Niche’s Passport map to the Journal with photos and notes from Japan and Morocco."}
       >
-        {failed ? (
-          <img src={openStill ? unfolded : cover} width={864} height={800} className={styles.duoMedia} alt="" />
+        {showStills ? (
+          <Image src={poster} width={864} height={800} className={styles.duoMedia} alt="" unoptimized />
         ) : (
           <video
             ref={videoRef}
             className={styles.duoMedia}
             width={864}
             height={800}
-            poster={cover}
+            poster={poster}
             preload="none"
             playsInline
             muted
@@ -160,17 +173,18 @@ export default function WorldNichePreview() {
         )}
       </div>
       <figcaption className={styles.caption}>
-        <span>iPhone Duo{playing && " · Scroll to unfold"}</span>
-        {failed ? (
+        {(!showStills || failed) && <span>iPhone Duo{playing && " · Scroll to unfold"}</span>}
+        {showStills && (
           <button
             className={styles.playback}
             type="button"
             aria-controls="world-niche-duo"
             onClick={() => setOpenStill(open => !open)}
           >
-            View {openStill ? "folded" : "unfolded"} Duo
+            View {openStill ? "Passport" : "Journal"}
           </button>
-        ) : allowAutoplay !== null && (
+        )}
+        {!failed && allowAutoplay !== null && (
           <button
             className={styles.playback}
             type="button"

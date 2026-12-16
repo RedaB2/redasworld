@@ -17,15 +17,14 @@ export default function WorldNicheFeature() {
           <span className={styles.logo} aria-hidden="true" />
           <h2 id="world-niche-title" className={styles.title}>World Niche</h2>
         </div>
-        <p className={styles.tagline}>A little more world, every day.</p>
+        <p className={styles.tagline}>A stamp for every country.</p>
         <p className={styles.description}>
-          An iPhone app I built for curious people. Pick a place on the globe or
-          let a random spin take you somewhere new. Discover local music,
-          cultural details, and headlines along the way.
+          I built World Niche for iPhone. Map the places you’ve been in your
+          Passport and keep the photos and stories from each trip in your Journal.
         </p>
         <div className={styles.meta}>
           <Globe2Icon size={15} aria-hidden="true" />
-          <span>Culture, music &amp; discovery</span>
+          <span>World Niche 2.0 preview</span>
         </div>
         <div className={styles.actions}>
           <a
@@ -62,7 +61,6 @@ export default function WorldNicheFeature() {
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
-        <p className={styles.availability}>Built for iPhone · Available on the App Store</p>
       </div>
       <WorldNichePreview />
     </section>

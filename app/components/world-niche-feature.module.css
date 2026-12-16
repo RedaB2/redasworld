@@ -110,11 +110,9 @@
 .repository:hover { background: #e1e9db; }
 .appStore { display: inline-flex; align-items: center; min-height: 2.75rem; flex-shrink: 0; border-radius: 0.5rem; }
 .appStore:hover { opacity: 0.85; }
-.availability { margin-top: 0.75rem; color: #667364; font-size: 0.625rem; }
 .preview { min-width: 0; align-self: end; margin: 0; }
 
 .stage {
-  --open: 0;
   background: #f2f6ef;
 }
 
@@ -161,11 +159,17 @@
   outline-offset: 3px;
 }
 
+@media (max-width: 719px) {
+  .content { padding-left: 1.25rem; }
+  .actions { gap: 0.375rem; }
+  .link:not(.repository) { padding-inline: 0.5rem; font-size: 0.75rem; }
+  .caption { gap: 0 0.375rem; padding-inline: 0.75rem; }
+}
+
 @media (max-width: 639px) {
   .feature { grid-template-columns: 1fr; }
-  .content { padding: 1.75rem 1.5rem 0.5rem; }
+  .content { padding: 1.75rem 1.25rem 0.5rem; }
   .description { max-width: none; }
-  .caption { padding-inline: 1.25rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
