@@ -15,7 +15,7 @@ import {
   Youtube,
   type LucideIcon,
 } from "lucide-react"
-import { TypingAnimation } from "@/components/typing-animation"
+import { WordRoll } from "@/components/word-roll"
 import {
   Carousel,
   CarouselContent,
@@ -31,14 +31,6 @@ import StravaRunningRail from "@/components/strava-running-rail"
 import { CodexProfilePlacement } from "@/components/codex-profile-card"
 import ProfileWidgetsInline from "@/components/profile-widgets-inline"
 import DeferredEmbed from "@/components/deferred-embed"
-
-const INTRO_PHRASES = [
-  { emoji: "👋", text: "Bonjour, I'm Réda." },
-  { emoji: "🧑‍💻", text: "I'm a Software Engineer." },
-  { emoji: "🎮", text: "I'm a Gamer." },
-  { emoji: "🤖", text: "AI enthusiast." },
-  { emoji: "🏃", text: "I'm a runner." },
-]
 
 const MOBILE_ACHIEVEMENTS = [
   {
@@ -398,7 +390,7 @@ function DesktopPortfolio() {
         <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center">
           <div className="flex-1">
             <p className="mb-2 text-3xl font-bold tracking-tight">
-              <TypingAnimation phrases={INTRO_PHRASES} />
+              <WordRoll />
             </p>
             <h1 className="mb-4 inline-block border-b-2 border-green-500 pb-2 text-2xl font-bold">Réda Boutayeb</h1>
             <p className="mb-4">Master's student at University of Southern California with a focus on AI. I'm pretty good at ping-pong and I can run 5 kilometers in 22 minutes. Twitch Partner.</p>
