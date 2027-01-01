@@ -42,7 +42,7 @@ export function StravaProfileTile() {
       href={STRAVA_PROFILE_URL}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Follow Reda on Strava (opens in a new tab)"
+      aria-label="Follow Réda on Strava (opens in a new tab)"
       className="group/strava relative flex h-full flex-col rounded-2xl border border-stone-200 bg-[#fffefa] text-slate-900 shadow-sm transition-transform hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-4 motion-reduce:transform-none"
     >
       <span aria-hidden="true" className="pointer-events-none absolute -top-2 left-1/2 z-10 h-4 w-12 -translate-x-1/2 rotate-[5deg] rounded-sm border border-amber-200/55 bg-amber-100/75 shadow-sm" />
@@ -73,7 +73,7 @@ function StravaCompactCard({ className }: { className?: string }) {
       href={STRAVA_PROFILE_URL}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Follow Reda on Strava"
+      aria-label="Follow Réda on Strava"
       className={cn(
         "flex items-center gap-3 rounded-lg border border-[#fc4c02]/20 bg-white p-3 shadow-sm transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fc4c02]/45",
         className,
@@ -82,7 +82,7 @@ function StravaCompactCard({ className }: { className?: string }) {
       <span className="relative block h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-[#fc4c02]/20 bg-orange-50">
         <Image
           src={STRAVA_PHOTO_PATH}
-          alt="Reda making a goofy face with rice"
+          alt="Réda making a goofy face with rice"
           fill
           sizes="64px"
           className="object-cover object-[56%_59%]"
@@ -118,10 +118,10 @@ function StravaFollowCard({ className }: { className?: string }) {
         href={STRAVA_PROFILE_URL}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Follow Reda on Strava"
+        aria-label="Follow Réda on Strava"
         className="block rounded-xl transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fc4c02]/45"
       >
-        <span className="sr-only">Follow Reda on Strava</span>
+        <span className="sr-only">Follow Réda on Strava</span>
 
         <div className="relative mx-auto h-[232px] w-[220px]">
           <div className="pointer-events-none absolute left-1/2 top-[132px] z-0 h-[218px] w-[218px] -translate-x-1/2 -translate-y-1/2 overflow-visible">
@@ -152,7 +152,7 @@ function StravaFollowCard({ className }: { className?: string }) {
             <div className="rounded-[8px] border border-border/70 bg-white p-2 pb-7 shadow-[0_14px_28px_rgba(15,23,42,0.14)]">
               <Image
                 src={STRAVA_PHOTO_PATH}
-                alt="Reda making a goofy face with rice"
+                alt="Réda making a goofy face with rice"
                 width={280}
                 height={360}
                 className="h-[168px] w-full rounded-[4px] object-cover object-[56%_59%]"
@@ -174,7 +174,7 @@ function StravaFollowCard({ className }: { className?: string }) {
         className="mx-auto mt-1 grid max-w-[218px] grid-cols-[58px_1fr] items-center gap-2 rounded-xl transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fc4c02]/45"
       >
         <span className="rounded-lg bg-white p-1 shadow-[0_6px_16px_rgba(15,23,42,0.09)]">
-          <img src={STRAVA_QR_PATH} alt="QR code for Reda's Strava profile" className="h-12 w-12" />
+          <img src={STRAVA_QR_PATH} alt="QR code for Réda's Strava profile" className="h-12 w-12" />
         </span>
         <span className="min-w-0">
           <span className="flex items-center gap-1 text-xs font-semibold">

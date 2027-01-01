@@ -15,7 +15,7 @@ import {
   Youtube,
   type LucideIcon,
 } from "lucide-react"
-import { TypingAnimation } from "@/components/typing-animation"
+import { WordRoll } from "@/components/word-roll"
 import {
   Carousel,
   CarouselContent,
@@ -167,7 +167,7 @@ function MobilePortfolioApp() {
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm">
               <span className="text-xl">🦁</span>
             </span>
-            Reda's World
+            Réda's World
           </Link>
           <div className="flex items-center gap-2">
             <Link
@@ -194,13 +194,13 @@ function MobilePortfolioApp() {
             <div className="min-w-0 flex-1">
               <p className="mb-2 text-sm font-medium text-green-800">👋 Bonjour, welcome to my world.</p>
               <h1 id="mobile-intro-title" className="text-[clamp(1.65rem,6.5vw,2.5rem)] font-bold leading-tight tracking-tight">
-                Reda Boutayeb
+                Réda Boutayeb
               </h1>
             </div>
             <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full border-4 border-white shadow-sm md:h-24 md:w-24">
               <Image
                 src="/profilepicture3.jpeg"
-                alt="Profile picture of Reda at a 5K run"
+                alt="Profile picture of Réda at a 5K run"
                 fill
                 sizes="(min-width: 768px) 96px, 80px"
                 className="object-cover"
@@ -221,7 +221,7 @@ function MobilePortfolioApp() {
             <h2 className="text-lg font-bold">About Me</h2>
           </div>
           <p className="text-sm leading-6 text-slate-700">
-            Hi, I'm Reda! I enjoy building software with a purpose. I'm not trying to change the world, but solve a couple problems. Coding isn't everything, I love sports (soccer, basketball, running, pickleball, and 100 more), video games (League of Legends, FIFA, Assassin's Creed, and 100 more) and spending time with my family.
+            Hi, I'm Réda! I enjoy building software with a purpose. I'm not trying to change the world, but solve a couple problems. Coding isn't everything, I love sports (soccer, basketball, running, pickleball, and 100 more), video games (League of Legends, FIFA, Assassin's Creed, and 100 more) and spending time with my family.
           </p>
         </section>
 
@@ -389,16 +389,16 @@ function DesktopPortfolio() {
         {/* Hero Section */}
         <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center">
           <div className="flex-1">
-            <h1 className="mb-2 text-center text-3xl font-bold">
-              <TypingAnimation phrases={["👋 Bonjour, I'm Reda.", "🧑‍💻 I'm a Software Engineer.", "🎮 I'm a Gamer.", "🤖 AI enthusiast.", "🏃 I'm a runner."]} />
-            </h1>
-            <h1 className="mb-4 inline-block border-b-2 border-green-500 pb-2 text-2xl font-bold">Reda Boutayeb</h1>
+            <p className="mb-2 text-3xl font-bold tracking-tight">
+              <WordRoll />
+            </p>
+            <h1 className="mb-4 inline-block border-b-2 border-green-500 pb-2 text-2xl font-bold">Réda Boutayeb</h1>
             <p className="mb-4">Master's student at University of Southern California with a focus on AI. I'm pretty good at ping-pong and I can run 5 kilometers in 22 minutes. Twitch Partner.</p>
           </div>
           <div className="h-28 w-28 shrink-0 overflow-hidden rounded-full border-2 border-gray-200">
             <Image
               src="/profilepicture3.jpeg"
-              alt="Profile picture of Reda at a 5K run"
+              alt="Profile picture of Réda at a 5K run"
               width={112}
               height={112}
               sizes="112px"
@@ -424,7 +424,7 @@ function DesktopPortfolio() {
         <section className="mb-6" id="about">
           <h2 className="mb-2 inline-block border-b border-green-500 pb-1 text-xl font-bold">About Me</h2>
           <p className="mb-2 text-sm">
-            Hi, I'm Reda! I enjoy building software with a purpose. I'm not trying to change the world, but solve a couple problems. Coding isn't everything, I love sports (soccer, basketball, running, pickleball, and 100 more), video games (League of Legends, FIFA, Assassin's Creed, and 100 more) and spending time with my family.
+            Hi, I'm Réda! I enjoy building software with a purpose. I'm not trying to change the world, but solve a couple problems. Coding isn't everything, I love sports (soccer, basketball, running, pickleball, and 100 more), video games (League of Legends, FIFA, Assassin's Creed, and 100 more) and spending time with my family.
           </p>
         </section>
 
