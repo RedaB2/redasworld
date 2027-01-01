@@ -31,6 +31,7 @@ import StravaRunningRail from "@/components/strava-running-rail"
 import { CodexProfilePlacement } from "@/components/codex-profile-card"
 import ProfileWidgetsInline from "@/components/profile-widgets-inline"
 import DeferredEmbed from "@/components/deferred-embed"
+import LionGreeting from "./components/lion-greeting"
 
 const MOBILE_ACHIEVEMENTS = [
   {
@@ -162,14 +163,15 @@ function MobilePortfolioApp() {
   return (
     <main className="min-h-svh bg-[#f5f7f2] pb-28 text-slate-950" id="top">
       <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-[#f5f7f2]/90 px-4 py-3 backdrop-blur">
-        <div className="mx-auto flex max-w-3xl items-center justify-between md:px-2">
-          <Link href="/" className="flex items-center gap-2 font-semibold">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm">
-              <span className="text-xl">🦁</span>
+        <div className="mx-auto flex max-w-3xl items-center gap-2 md:px-2">
+          <LionGreeting />
+          <Link href="/" className="flex min-h-11 items-center font-semibold">
+            <span className="sr-only">
+              Home,
             </span>
             Reda's World
           </Link>
-          <div className="flex items-center gap-2">
+          <div className="ml-auto flex items-center gap-2">
             <Link
               href="/projects"
               className="flex min-h-11 items-center rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600"
@@ -374,11 +376,7 @@ function DesktopPortfolio() {
       <div className="mx-auto max-w-3xl px-4 py-4" id="top">
         {/* Header */}
         <header className="mb-6 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full">
-              <span className="text-2xl text-white">🦁</span>
-            </div>
-          </div>
+          <LionGreeting />
           <nav className="flex gap-4">
             <Link href="/projects" className="hover:underline">
               Projects
