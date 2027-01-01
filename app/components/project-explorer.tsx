@@ -66,7 +66,7 @@ export default function ProjectExplorer({ projects }: { projects: Project[] }) {
         <span className={styles.count}>{String(projects.length).padStart(2, "0")} to explore</span>
       </div>
       <div className={styles.layout}>
-        <div className={styles.tabs} role="tablist" aria-label="Explore Reda's projects"
+        <div className={styles.tabs} role="tablist" aria-label="Explore Réda's projects"
           aria-orientation={vertical ? "vertical" : "horizontal"}>
           {projects.map((project, index) => (
             <button key={project.href} type="button" role="tab"

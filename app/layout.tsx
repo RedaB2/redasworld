@@ -7,7 +7,7 @@ import CommandCenter from "@/components/command-center"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata = {
-  title: "Reda's World",
+  title: "Réda's World",
   description: "A minimalist portfolio showcasing my work and experience",
   icons: {
     icon: [

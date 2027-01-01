@@ -19,7 +19,7 @@ export default function Projects() {
       <div className={styles.page}>
         <a className={styles.skipLink} href="#projects-content">Skip to projects</a>
         <header className="flex justify-between items-center">
-          <Link href="/" className={styles.home} aria-label="Reda's World home">
+          <Link href="/" className={styles.home} aria-label="Réda's World home">
             <span className="text-2xl" aria-hidden="true">🦁</span>
           </Link>
           <nav aria-label="Main navigation" className="flex gap-4">
