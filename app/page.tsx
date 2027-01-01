@@ -9,20 +9,12 @@ import {
   HomeIcon,
   MenuIcon,
   PlayCircleIcon,
-  SparklesIcon,
   TrophyIcon,
   UserRoundIcon,
-  Youtube,
   type LucideIcon,
 } from "lucide-react"
 import { TypingAnimation } from "@/components/typing-animation"
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel"
+import Scrapbook from "./components/scrapbook"
 import { useEffect, useState } from "react"
 import { COMMAND_CENTER_EVENT } from "@/components/command-center"
 import MusicPreviewRail from "@/components/music-preview-rail"
@@ -30,50 +22,6 @@ import SiteFooter from "@/components/site-footer"
 import StravaRunningRail from "@/components/strava-running-rail"
 import { CodexProfilePlacement } from "@/components/codex-profile-card"
 import ProfileWidgetsInline from "@/components/profile-widgets-inline"
-import DeferredEmbed from "@/components/deferred-embed"
-
-const MOBILE_ACHIEVEMENTS = [
-  {
-    title: "i met sam altman 🦦",
-    label: "GPT-6 community night",
-    copy: "Got invited to the GPT-6 community night in SF and met Sam Altman, Romain Huet (OpenAI's head of dev experience), Theo (yes, the one all over tech X), and a bunch of cool people from the dev community. Pretty surreal night.",
-    href: "https://www.linkedin.com/feed/update/urn:li:activity:7506426141344305152",
-    className: "border-emerald-200 bg-gradient-to-br from-emerald-50 to-sky-50 text-emerald-950",
-    ctaClassName: "text-emerald-700",
-  },
-  {
-    title: "12 weeks at Adobe 🎨",
-    label: "Adobe internship recap",
-    copy: "Wrapped up my Adobe internship after building multimodal content tooling, learning distributed systems at scale, and filing a patent along the way.",
-    href: "https://www.linkedin.com/feed/update/urn:li:activity:7496600767122812929",
-    className: "border-violet-200 bg-gradient-to-br from-violet-50 to-red-50 text-violet-950",
-    ctaClassName: "text-violet-700",
-  },
-  {
-    title: "summer 2026 ☀️",
-    label: "Adobe",
-    copy: "Spending the summer at Adobe, building things I care about and learning from really smart people.",
-    href: "https://www.linkedin.com/feed/update/urn:li:activity:7460358217160884226",
-    className: "border-red-200 bg-gradient-to-br from-red-50 to-blue-50 text-red-950",
-    ctaClassName: "text-red-700",
-  },
-  {
-    title: "2nd Place 🏆",
-    label: "USCxLovable Hackathon",
-    copy: "Our team placed second after building a fast prototype around creative problem-solving.",
-    href: "https://www.linkedin.com/feed/update/urn:li:ugcPost:7394497644485611522",
-    className: "border-blue-200 bg-gradient-to-br from-blue-50 to-green-50 text-blue-950",
-    ctaClassName: "text-blue-700",
-  },
-  {
-    title: "Deep Learning @ USC 🤖",
-    label: "Class project",
-    copy: "Finished one of USC's hardest classes with project results that beat the baseline.",
-    href: "https://www.linkedin.com/feed/update/urn:li:share:7401518971881156608",
-    className: "border-green-200 bg-gradient-to-br from-green-50 to-blue-50 text-green-950",
-    ctaClassName: "text-green-700",
-  },
-]
 
 const MOBILE_WORK = [
   {
@@ -225,60 +173,7 @@ function MobilePortfolioApp() {
           </p>
         </section>
 
-        <section id="achievements" className="min-w-0 scroll-mt-24 md:col-span-2">
-          <SectionHeading icon={SparklesIcon} title="Achievements" />
-          <div tabIndex={0} role="region" aria-label="Achievement updates, scroll to explore" className="-mx-5 snap-x snap-mandatory overflow-x-auto overscroll-x-contain scroll-px-5 px-5 pb-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 min-[480px]:-mx-6 min-[480px]:scroll-px-6 min-[480px]:px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <div className="flex gap-3">
-              {MOBILE_ACHIEVEMENTS.map((achievement) => (
-                <Link
-                  key={achievement.href}
-                  href={achievement.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`w-[min(82vw,20rem)] shrink-0 snap-start rounded-2xl border p-5 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-green-600 ${achievement.className}`}
-                >
-                  <p className="text-xs font-semibold uppercase opacity-70">
-                    {achievement.label}
-                  </p>
-                  <h3 className="mt-2 text-xl font-black leading-tight">{achievement.title}</h3>
-                  <p className="mt-3 text-sm leading-6 opacity-80">{achievement.copy}</p>
-                  <span className={`mt-4 flex items-center gap-1 text-sm font-bold ${achievement.ctaClassName}`}>
-                    Open update
-                    <ArrowUpRightIcon className="h-4 w-4" />
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="latest-video" className="scroll-mt-24">
-          <div className="overflow-hidden rounded-2xl border border-green-200 bg-white shadow-sm">
-            <div className="aspect-video bg-slate-100">
-              <DeferredEmbed
-                className="h-full w-full"
-                src="https://www.youtube.com/embed/o26RSEnEgBs"
-                title="Latest YouTube video"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
-            <div className="p-4">
-              <h3 className="text-lg font-black">hello <del>world</del> youtube</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-700">
-                A glimpse into life beyond the desk, video games, and code.
-              </p>
-              <Link
-                href="https://www.youtube.com/watch?v=o26RSEnEgBs"
-                className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl bg-red-600 px-4 text-sm font-semibold text-white"
-              >
-                <Youtube className="h-4 w-4" />
-                Watch
-              </Link>
-            </div>
-          </div>
-        </section>
+        <Scrapbook />
 
         <section id="work" className="scroll-mt-24">
           <SectionHeading icon={BriefcaseIcon} title="Work Experience" />
@@ -428,175 +323,7 @@ function DesktopPortfolio() {
           </p>
         </section>
 
-        {/* Achievements Carousel */}
-        <section className="mb-8" id="achievements">
-          <Carousel opts={{ loop: true }} className="w-full">
-            {/* Keep the tallest slide's space so navigation cannot move the page below. */}
-            <div className="overflow-hidden">
-              <CarouselContent className="items-start">
-                {/* Achievement 1: GPT-6 Community Night */}
-                <CarouselItem>
-                  <div className="h-full rounded-lg border-l-4 border-emerald-500 bg-gradient-to-r from-emerald-50 to-sky-50 p-4">
-                    <div className="flex flex-col items-center gap-4 md:flex-row">
-                      <div className="flex-1">
-                        <h2 className="mb-2 text-xl font-bold">i met sam altman 🦦</h2>
-                        <p className="mb-3 text-sm">
-                          Got invited to the GPT-6 community night in SF and met Sam Altman, Romain Huet
-                          (OpenAI&apos;s head of dev experience), Theo (yes, the one all over tech X), and
-                          a bunch of cool people from the dev community. Pretty surreal night.
-                        </p>
-                      </div>
-                      <div className="w-full overflow-hidden rounded-lg shadow-lg md:w-auto">
-                        <DeferredEmbed
-                          src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7506426098730082304?collapsed=1"
-                          height="770"
-                          width="504"
-                          frameBorder="0"
-                          allowFullScreen
-                          title="GPT-6 Community Night with Sam Altman LinkedIn Post"
-                          className="max-w-full"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </CarouselItem>
-
-                {/* Achievement 2: Adobe Internship Recap */}
-                <CarouselItem>
-                  <div className="h-full rounded-lg border-l-4 border-violet-500 bg-gradient-to-r from-violet-50 to-red-50 p-4">
-                    <div className="flex flex-col items-center gap-4 md:flex-row">
-                      <div className="flex-1">
-                        <h2 className="mb-2 text-xl font-bold">12 weeks at Adobe 🎨</h2>
-                        <p className="mb-3 text-sm">
-                          Wrapped up my internship with Adobe&apos;s Semantic Profile &amp; CDP team after building
-                          multimodal content tooling, learning distributed systems at scale, and filing a patent along
-                          the way.
-                        </p>
-                      </div>
-                      <div className="w-full overflow-hidden rounded-lg shadow-lg md:w-auto">
-                        <DeferredEmbed
-                          src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7496600767122812929?collapsed=1"
-                          height="634"
-                          width="504"
-                          frameBorder="0"
-                          allowFullScreen
-                          title="Adobe Software Engineering Internship Recap LinkedIn Post"
-                          className="max-w-full"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </CarouselItem>
-
-                {/* Achievement 3: Adobe SWE Internship */}
-                <CarouselItem>
-                  <div className="h-full rounded-lg border-l-4 border-red-500 bg-gradient-to-r from-red-50 to-blue-50 p-4">
-                    <div className="flex flex-col items-center gap-4 md:flex-row">
-                      <div className="flex-1">
-                        <h2 className="mb-2 text-xl font-bold">summer 2026 ☀️</h2>
-                        <p className="mb-3 text-sm">
-                          Spending the summer at Adobe, building things I care about, learning from really smart people,
-                          and enjoying life!
-                        </p>
-                      </div>
-                      <div className="w-full overflow-hidden rounded-lg shadow-lg md:w-auto">
-                        <DeferredEmbed
-                          src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7460358217160884226?collapsed=1"
-                          height="634"
-                          width="504"
-                          frameBorder="0"
-                          allowFullScreen
-                          title="Adobe Software Engineering Internship LinkedIn Post"
-                          className="max-w-full"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </CarouselItem>
-
-                {/* Achievement 4: USCxLovable Hackathon */}
-                <CarouselItem>
-                  <div className="h-full rounded-lg border-l-4 border-blue-500 bg-gradient-to-r from-blue-50 to-green-50 p-4">
-                    <div className="flex flex-col items-center gap-4 md:flex-row">
-                      <div className="flex-1">
-                        <h2 className="mb-2 text-xl font-bold">🏆 2nd Place - USCxLovable Hackathon</h2>
-                        <p className="mb-3 text-sm">
-                          Excited to share that our team secured 2nd place at the USCxLovable hackathon!
-                          We built an innovative solution that showcased the power of rapid prototyping and creative problem-solving.
-                        </p>
-                      </div>
-                      <div className="w-full overflow-hidden rounded-lg shadow-lg md:w-auto">
-                        <DeferredEmbed
-                          src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7394497644485611522?compact=1"
-                          height="399"
-                          width="504"
-                          frameBorder="0"
-                          allowFullScreen
-                          title="USCxLovable Hackathon Achievement"
-                          className="max-w-full"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </CarouselItem>
-
-                {/* Achievement 5: USC Class Project */}
-                <CarouselItem>
-                  <div className="h-full rounded-lg border-l-4 border-green-500 bg-gradient-to-r from-green-50 to-blue-50 p-4">
-                    <div className="flex flex-col items-center gap-4 md:flex-row">
-                      <div className="flex-1">
-                        <h2 className="mb-2 text-xl font-bold">🎓 Deep Learning @ USC 🤖</h2>
-                        <p className="mb-3 text-sm">
-                          Just finished one of the hardest classes at USC! Our project results outperformed the baseline from an established research project about birds.
-                          Proud of us! 🤗
-                        </p>
-                      </div>
-                      <div className="w-full overflow-hidden rounded-lg shadow-lg md:w-auto">
-                        <DeferredEmbed
-                          src="https://www.linkedin.com/embed/feed/update/urn:li:share:7401518971881156608?collapsed=1"
-                          height="634"
-                          width="504"
-                          frameBorder="0"
-                          allowFullScreen
-                          title="USC Class Project Achievement"
-                          className="max-w-full"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </CarouselItem>
-              </CarouselContent>
-            </div>
-            <CarouselPrevious />
-            <CarouselNext />
-          </Carousel>
-        </section>
-
-        {/* Latest Video Highlight */}
-        <section className="mb-8 rounded-lg border-l-4 border-green-500 bg-gradient-to-r from-green-50 to-blue-50 p-4" id="latest-video">
-          <div className="flex flex-col items-center gap-4 md:flex-row">
-            <div className="flex-1">
-              <h2 className="mb-2 text-xl font-bold">📹 hello <del>world</del> youtube</h2>
-              <p className="mb-3 text-sm">I don't just sit at my desk, play video games and write some code. So, here it is, a glimpse into my life.</p>
-              <div className="flex items-center gap-2">
-                <Link href="https://www.youtube.com/watch?v=o26RSEnEgBs" className="flex items-center gap-1 rounded-lg bg-red-600 px-3 py-1 text-sm text-white transition-all duration-300 hover:bg-red-700">
-                  <Youtube size={16} />
-                  Subscribe
-                </Link>
-              </div>
-            </div>
-            <div className="aspect-video w-full overflow-hidden rounded-lg shadow-lg md:w-1/2">
-              <DeferredEmbed
-                className="h-full w-full"
-                src="https://www.youtube.com/embed/o26RSEnEgBs"
-                title="Latest YouTube video"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
-          </div>
-        </section>
+        <Scrapbook />
 
         {/* Work Experience */}
         <section className="mb-6" id="work">
